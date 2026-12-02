@@ -22,7 +22,7 @@ index 047d91f..c8cdef7 100644
  	EndGlobalSection
  EndGlobal
 diff --git a/verpatch.vcxproj b/verpatch.vcxproj
-index 568990e..d483577 100644
+index 568990e..54dd9a7 100644
 --- a/verpatch.vcxproj
 +++ b/verpatch.vcxproj
 @@ -5,10 +5,18 @@
@@ -44,29 +44,33 @@ index 568990e..d483577 100644
    </ItemGroup>
    <PropertyGroup Label="Globals">
      <ProjectGuid>{E08F11BD-35BC-4496-82BB-1CFD56BB044C}</ProjectGuid>
-@@ -22,29 +30,48 @@
-     <WholeProgramOptimization>true</WholeProgramOptimization>
-     <PlatformToolset>v120_xp</PlatformToolset>
-   </PropertyGroup>
+@@ -19,13 +27,22 @@
+   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+     <ConfigurationType>Application</ConfigurationType>
+     <CharacterSet>Unicode</CharacterSet>
+-    <WholeProgramOptimization>true</WholeProgramOptimization>
+-    <PlatformToolset>v120_xp</PlatformToolset>
++    <VCToolsVersion>14.52.37025</VCToolsVersion><PlatformToolset>v145</PlatformToolset>
++  </PropertyGroup>
 +  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
 +    <ConfigurationType>Application</ConfigurationType>
 +    <CharacterSet>Unicode</CharacterSet>
-+    <WholeProgramOptimization>true</WholeProgramOptimization>
-+    <PlatformToolset>v120_xp</PlatformToolset>
-+  </PropertyGroup>
++    <VCToolsVersion>14.52.37025</VCToolsVersion><PlatformToolset>v145</PlatformToolset>
+   </PropertyGroup>
    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
      <ConfigurationType>Application</ConfigurationType>
      <CharacterSet>Unicode</CharacterSet>
-     <PlatformToolset>v120_xp</PlatformToolset>
-   </PropertyGroup>
+-    <PlatformToolset>v120_xp</PlatformToolset>
++    <VCToolsVersion>14.52.37025</VCToolsVersion><PlatformToolset>v145</PlatformToolset>
++  </PropertyGroup>
 +  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
 +    <ConfigurationType>Application</ConfigurationType>
 +    <CharacterSet>Unicode</CharacterSet>
-+    <PlatformToolset>v120_xp</PlatformToolset>
-+  </PropertyGroup>
++    <VCToolsVersion>14.52.37025</VCToolsVersion><PlatformToolset>v145</PlatformToolset>
+   </PropertyGroup>
    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
    <ImportGroup Label="ExtensionSettings">
-   </ImportGroup>
+@@ -33,33 +50,37 @@
    <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
      <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
    </ImportGroup>
@@ -93,73 +97,100 @@ index 568990e..d483577 100644
    </PropertyGroup>
    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
      <ClCompile>
-@@ -72,6 +99,30 @@
-       <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
-     </PostBuildEvent>
-   </ItemDefinitionGroup>
+-      <Optimization>Disabled</Optimization>
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+       <MinimalRebuild>true</MinimalRebuild>
+       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+-      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
++      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+-      <WarningLevel>Level3</WarningLevel>
+-      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+     </ClCompile>
+     <Link>
+       <OutputFile>$(OutDir)verpatch.exe</OutputFile>
+-      <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <LargeAddressAware>false</LargeAddressAware>
+       <TerminalServerAware>false</TerminalServerAware>
+@@ -67,40 +88,59 @@
+       <DataExecutionPrevention>true</DataExecutionPrevention>
+       <TargetMachine>MachineX86</TargetMachine>
+     </Link>
+-    <PostBuildEvent>
+-      <Message>Add version and helptext...</Message>
+-      <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
+-    </PostBuildEvent>
++  </ItemDefinitionGroup>
 +  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
 +    <ClCompile>
-+      <Optimization>Disabled</Optimization>
 +      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
 +      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
++      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
 +      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-+      <WarningLevel>Level3</WarningLevel>
-+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
 +    </ClCompile>
 +    <Link>
 +      <OutputFile>$(OutDir)verpatch.exe</OutputFile>
-+      <GenerateDebugInformation>true</GenerateDebugInformation>
 +      <SubSystem>Console</SubSystem>
 +      <LargeAddressAware>false</LargeAddressAware>
 +      <TerminalServerAware>false</TerminalServerAware>
 +      <RandomizedBaseAddress>false</RandomizedBaseAddress>
 +      <DataExecutionPrevention>true</DataExecutionPrevention>
++      <TargetMachine>MachineX64</TargetMachine>
 +    </Link>
-+    <PostBuildEvent>
-+      <Message>Add version and helptext...</Message>
-+      <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
-+    </PostBuildEvent>
-+  </ItemDefinitionGroup>
+   </ItemDefinitionGroup>
    <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
      <ClCompile>
-       <Optimization>MinSpace</Optimization>
-@@ -102,13 +153,44 @@
-       <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
-     </PostBuildEvent>
-   </ItemDefinitionGroup>
+-      <Optimization>MinSpace</Optimization>
+       <IntrinsicFunctions>true</IntrinsicFunctions>
+       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_A_NOISE_DBG=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+-      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+-      <FunctionLevelLinking>true</FunctionLevelLinking>
++      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+       <PrecompiledHeader>NotUsing</PrecompiledHeader>
+-      <WarningLevel>Level3</WarningLevel>
+-      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+-      <WholeProgramOptimization>false</WholeProgramOptimization>
+       <FloatingPointModel>Fast</FloatingPointModel>
+     </ClCompile>
+     <Link>
+       <OutputFile>$(OutDir)verpatch.exe</OutputFile>
+-      <GenerateDebugInformation>true</GenerateDebugInformation>
+       <SubSystem>Console</SubSystem>
+       <LargeAddressAware>false</LargeAddressAware>
+       <TerminalServerAware>false</TerminalServerAware>
+-      <OptimizeReferences>true</OptimizeReferences>
+-      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+       <RandomizedBaseAddress>false</RandomizedBaseAddress>
+       <DataExecutionPrevention>true</DataExecutionPrevention>
+       <TargetMachine>MachineX86</TargetMachine>
+     </Link>
+-    <PostBuildEvent>
+-      <Message>Add version and helptext...</Message>
+-      <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
+-    </PostBuildEvent>
++  </ItemDefinitionGroup>
 +  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
 +    <ClCompile>
-+      <Optimization>MinSpace</Optimization>
 +      <IntrinsicFunctions>true</IntrinsicFunctions>
 +      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_A_NOISE_DBG=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-+      <FunctionLevelLinking>true</FunctionLevelLinking>
++      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
 +      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-+      <WarningLevel>Level3</WarningLevel>
-+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-+      <WholeProgramOptimization>false</WholeProgramOptimization>
 +      <FloatingPointModel>Fast</FloatingPointModel>
 +    </ClCompile>
 +    <Link>
 +      <OutputFile>$(OutDir)verpatch.exe</OutputFile>
-+      <GenerateDebugInformation>true</GenerateDebugInformation>
 +      <SubSystem>Console</SubSystem>
 +      <LargeAddressAware>false</LargeAddressAware>
 +      <TerminalServerAware>false</TerminalServerAware>
-+      <OptimizeReferences>true</OptimizeReferences>
-+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
 +      <RandomizedBaseAddress>false</RandomizedBaseAddress>
 +      <DataExecutionPrevention>true</DataExecutionPrevention>
++      <TargetMachine>MachineX64</TargetMachine>
 +    </Link>
-+    <PostBuildEvent>
-+      <Message>Add version and helptext...</Message>
-+      <Command>cd /d $(OutDir) &amp;&amp; $(ProjectDir)ver-self.cmd</Command>
-+    </PostBuildEvent>
-+  </ItemDefinitionGroup>
+   </ItemDefinitionGroup>
    <ItemGroup>
      <ClCompile Include="peExtras.cpp" />
-     <ClCompile Include="peutils.cpp" />
+@@ -108,7 +148,9 @@
      <ClCompile Include="relstamp.cpp" />
      <ClCompile Include="stdafx.cpp">
        <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -169,27 +200,27 @@ index 568990e..d483577 100644
      </ClCompile>
      <ClCompile Include="vs_version.cpp" />
    </ItemGroup>
-@@ -122,15 +204,20 @@
-   <ItemGroup>
-     <CustomBuildStep Include="usage.txt">
-       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-     </CustomBuildStep>
-     <CustomBuildStep Include="ver-self.cmd">
-       <FileType>Document</FileType>
-       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-     </CustomBuildStep>
-     <CustomBuildStep Include="verpatch-ReadMe.txt">
-       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-     </CustomBuildStep>
+@@ -119,20 +161,6 @@
+     <ClInclude Include="targetver.h" />
+     <ClInclude Include="vs_version.h" />
    </ItemGroup>
+-  <ItemGroup>
+-    <CustomBuildStep Include="usage.txt">
+-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+-    </CustomBuildStep>
+-    <CustomBuildStep Include="ver-self.cmd">
+-      <FileType>Document</FileType>
+-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+-    </CustomBuildStep>
+-    <CustomBuildStep Include="verpatch-ReadMe.txt">
+-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+-    </CustomBuildStep>
+-  </ItemGroup>
    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+   <ImportGroup Label="ExtensionTargets">
+   </ImportGroup>
 diff --git a/vs_version.h b/vs_version.h
 index 3f9ba19..452faa4 100644
 --- a/vs_version.h
