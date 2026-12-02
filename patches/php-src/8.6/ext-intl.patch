@@ -1,4 +1,3 @@
-diff --git a/ext/intl/config.w32 b/ext/intl/config.w32
 index fb30953697b..38a35f7f373 100644
 --- a/ext/intl/config.w32
 +++ b/ext/intl/config.w32
@@ -12,10 +11,10 @@ index fb30953697b..38a35f7f373 100644
  		WARNING("intl not enabled; libraries and/or headers not found");
  	}
 diff --git a/ext/intl/converter/converter.cpp b/ext/intl/converter/converter.cpp
-index 1369b88742f..4073870f6cd 100644
+index e42443a64e4..8a93fc01f13 100644
 --- a/ext/intl/converter/converter.cpp
 +++ b/ext/intl/converter/converter.cpp
-@@ -522,7 +522,7 @@ static void php_converter_resolve_callback(
+@@ -534,7 +534,7 @@ static void php_converter_resolve_callback(
  /* {{{ */
  PHP_METHOD(UConverter, __construct) {
  	php_converter_object *objval = CONV_GET(ZEND_THIS);
@@ -38,7 +37,7 @@ index 8890332dd40..6a28c8e5a90 100644
  	/* Fetch  values from the incoming array */
  	year	= INTL_GET_ELEM(CALENDAR_YEAR) + 1900; /* tm_year is years since 1900 */
 diff --git a/ext/intl/grapheme/grapheme_string.cpp b/ext/intl/grapheme/grapheme_string.cpp
-index acb7c50cb9e..62639d16b3b 100644
+index 08b41a5e6ab..34587d75dff 100644
 --- a/ext/intl/grapheme/grapheme_string.cpp
 +++ b/ext/intl/grapheme/grapheme_string.cpp
 @@ -88,7 +88,7 @@ U_CFUNC PHP_FUNCTION(grapheme_strlen)
