@@ -9,7 +9,6 @@ call cl /nologo /c /DLUA_BUILD_AS_DLL /Fdliblua.pdb ^
 /Oi ^
 /Ot ^
 /Oy ^
-/fp:fast ^
 /Zf ^
 /Zi ^
 /FS ^

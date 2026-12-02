@@ -13,6 +13,6 @@ sed -i 's/FLAGS = -DWIN32/FLAGS = -DWIN32 -nologo/gI' $2/build.ninja
 # warn
 sed -i -E 's/[\/-]W[0-4]/\/w/g' $2/build.ninja
 # opti
-sed -i 's/ \/O2 \/Ob1/ \/Gw \/Gy \/Zc:inline \/O2 \/Ob3 \/Oi \/Ot \/Oy \/fp:fast \/Zf \/Zi \/FS \/GL \/MP'$3' \/cgthreads8 '$avx' \/w/gI' $2/build.ninja
+sed -i 's/ \/O2 \/Ob1/ \/Gw \/Gy \/Zc:inline \/O2 \/Ob3 \/Oi \/Ot \/Oy \/Zf \/Zi \/FS \/GL \/MP'$3' \/cgthreads8 '$avx' \/w/gI' $2/build.ninja
 # remove default std
 sed -i -E 's/ ?.std:c\+?\+?[1-2][0-9]//g' $2/build.ninja
