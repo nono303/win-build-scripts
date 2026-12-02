@@ -24,12 +24,11 @@
     [6] => 4.8
     [7] => nostd
 */
-	$std = (array_key_exists(7,$argv) && $argv[7] == "nostd") ? "" :
-		"<LanguageStandard>stdcpplatest</LanguageStandard><LanguageStandard_C>stdclatest</LanguageStandard_C>";
-	$linklib =
-		"<TargetMachine>MachineX64</TargetMachine>";
+	$std = (array_key_exists(7,$argv) && $argv[7] == "nostd") ? "" : "  <LanguageStandard>stdcpplatest</LanguageStandard><LanguageStandard_C>stdclatest</LanguageStandard_C>";
+	$linklib = "<TargetMachine>MachineX64</TargetMachine>";
 
 	$removes = [
+		/* ARCH	*/		"TargetMachine",
 		/* Task */		"CodeAnalysisRuleSet",
 		/* MSVC */		"VCToolsVersion",
 		/* ClCompile */	"InlineFunctionExpansion", "Optimization", "WarningLevel", "WholeProgramOptimization", "FunctionLevelLinking", "DebugInformationFormat", "MultiProcessorCompilation", "SDLCheck","EnableEnhancedInstructionSet",
@@ -44,33 +43,32 @@
 			"<TargetFrameworkVersion>[^<]+" => "<TargetFrameworkVersion>v".$argv[6],
 			"NETFramework,Version=[^\"]+" => "NETFramework,Version=v".$argv[6],
 		/* C CXX Flags */
-			"<\/ClCompile>" =>  $std.
-				"<EnableEnhancedInstructionSet>".$argv[2]."</EnableEnhancedInstructionSet>
-				<Optimization>MaxSpeed</Optimization>
-				<WarningLevel>TurnOffAllWarnings</WarningLevel>
-				<WholeProgramOptimization>true</WholeProgramOptimization>
-				<MultiProcessorCompilation>true</MultiProcessorCompilation>
-				<FunctionLevelLinking>true</FunctionLevelLinking>
-				<DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
-				<EnableIntrinsicFunctions>true</EnableIntrinsicFunctions>
-				<FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-				<OmitFramePointers>true</OmitFramePointers>
-				<FloatingPointModel>Fast</FloatingPointModel>
-			</ClCompile>",
+			"<\/ClCompile>" =>  $std."
+      <EnableEnhancedInstructionSet>".$argv[2]."</EnableEnhancedInstructionSet>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnableIntrinsicFunctions>true</EnableIntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OmitFramePointers>true</OmitFramePointers>
+    </ClCompile>",
 			"<RuntimeLibrary>[^<]+" => "<RuntimeLibrary>MultiThreadedDLL",
 			"<AdditionalOptions>" => "<AdditionalOptions>/Zc:inline /FS /Zf /Gw /Ob3 /cgthreads8 ",
 		/* Link */
-			"<\/Link>" => $linklib.
-				"<LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
-				<EnableCOMDATFolding>true</EnableCOMDATFolding>
-				<OptimizeReferences>true</OptimizeReferences>
-				<GenerateDebugInformation>true</GenerateDebugInformation>
-				<AdditionalOptions>/CGTHREADS:8 %(AdditionalOptions)</AdditionalOptions>
-			</Link>",
+			"<\/Link>" => $linklib."
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalOptions>/CGTHREADS:8 %(AdditionalOptions)</AdditionalOptions>
+    </Link>",
 		/* Lib */
-			"<\/Lib>" => $linklib.
-				"<LinkTimeCodeGeneration>true</LinkTimeCodeGeneration>
-			</Lib>",
+			"<\/Lib>" => $linklib."
+      <LinkTimeCodeGeneration>true</LinkTimeCodeGeneration>
+    </Lib>",
 	];
 	/* files */
 	$files = [];
@@ -82,10 +80,10 @@
 		echo "    > patch ".realpath($file).PHP_EOL;
 		/* remove */
 		foreach($removes as $remove)
-			$in = preg_replace("/<".$remove.">[^<]+<\/".$remove.">/","",$in);
+			$in = preg_replace("/<".$remove.">[^<]+<\/".$remove.">[ \t\r\n]*/","",$in);
 		if(!array_key_exists(7,$argv)){
-			$in = preg_replace("/<LanguageStandard>[^<]+<\/LanguageStandard>/","",$in);
-			$in = preg_replace("/<LanguageStandard_C>[^<]+<\/LanguageStandard_C>/","",$in);
+			$in = preg_replace("/<LanguageStandard>[^<]+<\/LanguageStandard>[ \t\r\n]*/","",$in);
+			$in = preg_replace("/<LanguageStandard_C>[^<]+<\/LanguageStandard_C>[ \t\r\n]*/","",$in);
 		}
 		/* add */
 		foreach($replaces as $from => $to)
