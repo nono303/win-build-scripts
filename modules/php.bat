@@ -20,9 +20,11 @@ set var=%GET_VERSION%
 :loop
 for /f "tokens=1* delims=." %%a in ("%var%") do (
     if not "%%b"=="" (
-        if defined PHPVER (set "PHPVER=!PHPVER!.%%a") else (set "PHPVER=%%a")
         set "var=%%b"
-        goto loop
+	if defined PHPVER (set "PHPVER=!PHPVER!.%%a") else (
+		set "PHPVER=%%a"
+		goto loop
+	)
     )
 )
 
