@@ -1,8 +1,8 @@
 diff --git a/Configurations/10-main.conf b/Configurations/10-main.conf
-index e62721e22f..dee81a94a0 100644
+index a6e751859b..6873e9e5f8 100644
 --- a/Configurations/10-main.conf
 +++ b/Configurations/10-main.conf
-@@ -1525,10 +1525,10 @@ my %targets = (
+@@ -1526,10 +1526,10 @@ my %targets = (
          template         => 1,
          CC               => "cl",
          CPP              => '$(CC) /EP /C',
@@ -11,11 +11,11 @@ index e62721e22f..dee81a94a0 100644
          coutflag         => "/Fo",
          LD               => "link",
 -        LDFLAGS          => "/nologo /debug",
-+        LDFLAGS          => "/nologo /debug /OPT:ICF,REF /LTCG /CGTHREADS:8",
++        LDFLAGS          => "/nologo /debug /OPT:ICF,REF /LTCG",
          ldoutflag        => "/out:",
          ldpostoutflag    => "",
          ld_resp_delim    => "\n",
-@@ -1536,7 +1536,7 @@ my %targets = (
+@@ -1537,7 +1537,7 @@ my %targets = (
          makedepcmd       => '$(CC) /Zs /showIncludes',
          makedep_scheme   => 'VC',
          AR               => "lib",
@@ -25,10 +25,10 @@ index e62721e22f..dee81a94a0 100644
          ar_resp_delim    => "\n",
          RC               => "rc",
 diff --git a/Configure b/Configure
-index ac7f6af1bb..0ff07f940e 100755
+index 1b020faadb..2ce644f5a5 100755
 --- a/Configure
 +++ b/Configure
-@@ -595,15 +595,12 @@ our %disabled = ( # "what"         => "comment"
+@@ -593,14 +593,11 @@ our %disabled = ( # "what"         => "comment"
                    "fips"                => "default",
                    "fips-jitter"         => "default",
                    "asan"                => "default",
@@ -36,7 +36,6 @@ index ac7f6af1bb..0ff07f940e 100755
 -                  "brotli-dynamic"      => "default",
                    "buildtest-c++"       => "default",
                    "crypto-mdebug"       => "default",
-                   "allocfail-tests"     => "default",
                    "crypto-mdebug-backtrace" => "default",
                    "demos"               => "default",
                    "h3demo"              => "default",
@@ -44,7 +43,7 @@ index ac7f6af1bb..0ff07f940e 100755
                    "devcryptoeng"        => "default",
                    "ec_nistp_64_gcc_128" => "default",
                    "egd"                 => "default",
-@@ -626,10 +623,6 @@ our %disabled = ( # "what"         => "comment"
+@@ -622,10 +619,6 @@ our %disabled = ( # "what"         => "comment"
                    "ubsan"               => "default",
                    "unit-test"           => "default",
                    "weak-ssl-ciphers"    => "default",
@@ -55,3 +54,42 @@ index ac7f6af1bb..0ff07f940e 100755
                  );
  
  # Note: => pair form used for aesthetics, not to truly make a hash table
+diff --git a/crypto/bn/asm/rsaz-2k-avxifma.pl b/crypto/bn/asm/rsaz-2k-avxifma.pl
+index 52d9781834..f0a79fd0d5 100644
+--- a/crypto/bn/asm/rsaz-2k-avxifma.pl
++++ b/crypto/bn/asm/rsaz-2k-avxifma.pl
+@@ -39,7 +39,7 @@ if (!$avxifma && `$ENV{CC} -v 2>&1`
+     $avxifma = ($ver>=16.0);
+ }
+ 
+-if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E|grep __clang_major__`
++if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E 2>&1|grep __clang_major__`
+     =~ /#define __clang_major__.([0-9]+)/) {
+     if ($1) {
+         $avxifma = ($1>=16);
+diff --git a/crypto/bn/asm/rsaz-3k-avxifma.pl b/crypto/bn/asm/rsaz-3k-avxifma.pl
+index aa11c546af..3c4091e1e0 100644
+--- a/crypto/bn/asm/rsaz-3k-avxifma.pl
++++ b/crypto/bn/asm/rsaz-3k-avxifma.pl
+@@ -38,7 +38,7 @@ if (!$avxifma && `$ENV{CC} -v 2>&1`
+     $avxifma = ($ver>=16.0);
+ }
+ 
+-if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E|grep __clang_major__`
++if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E 2>&1|grep __clang_major__`
+     =~ /#define __clang_major__.([0-9]+)/) {
+     if ($1) {
+         $avxifma = ($1>=16);
+diff --git a/crypto/bn/asm/rsaz-4k-avxifma.pl b/crypto/bn/asm/rsaz-4k-avxifma.pl
+index 28a447800d..8aec5044e0 100644
+--- a/crypto/bn/asm/rsaz-4k-avxifma.pl
++++ b/crypto/bn/asm/rsaz-4k-avxifma.pl
+@@ -38,7 +38,7 @@ if (!$avxifma && `$ENV{CC} -v 2>&1`
+     $avxifma = ($ver>=16.0);
+ }
+ 
+-if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E|grep __clang_major__`
++if (!$avxifma && `$ENV{CC} -x c /dev/null -dM -E 2>&1|grep __clang_major__`
+     =~ /#define __clang_major__.([0-9]+)/) {
+     if ($1) {
+         $avxifma = ($1>=16);

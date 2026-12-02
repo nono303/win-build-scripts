@@ -1,10 +1,4 @@
 @echo off && call %PATH_UTILS%\init.bat %1
-	REM https://wiki.openssl.org/index.php/Compilation_and_Installation
-	REM no-deprecated / -DOPENSSL_NO_DEPRECATED_3_0 (https://github.com/openssl/openssl/pull/13866) : failed for libssh2 / apr
-
-	REM tmp https://github.com/openssl/openssl/pull/31183
-set "CC="
-call %PATH_UTILS%\gitapply %PATH_PATCHES%\openssl-pr31183.patch
 
 if NOT "%C_STD_VER%"=="" (
 	set __CNFC=/std:c%C_STD_VER%
@@ -18,9 +12,10 @@ if "%2"=="svn" (
 	--with-zstd-include=%PATH_INSTALL:\=/%/include ^
 	--with-zstd-lib=libzstd
 )
-
-	REM !! --with-zlib-lib require the full path or name in PATH of zlib DLL without dll extension !!
-	REM    BC230000:error:12800067:DSO support routines:win32_load:could not load the shared library:crypto\dso\dso_win32.c:110:filename(ZLIB1.dll)
+	REM https://wiki.openssl.org/index.php/Compilation_and_Installation
+	REM	no-deprecated / -DOPENSSL_NO_DEPRECATED_3_0 (https://github.com/openssl/openssl/pull/13866) : failed for libssh2 / apr
+	REM	--with-zlib-lib require the full path or name in PATH of zlib DLL without dll extension !!
+	REM		BC230000:error:12800067:DSO support routines:win32_load:could not load the shared library:crypto\dso\dso_win32.c:110:filename(ZLIB1.dll)
 perl Configure %perlbuild% ^
 --prefix=%PATH_INSTALL% ^
 --openssldir=%PATH_INSTALL%\conf ^
@@ -30,7 +25,6 @@ no-tests ^
 no-unit-test ^
 no-external-tests ^
 no-acvp-tests ^
-no-allocfail-tests ^
 no-external-tests ^
 no-weak-ssl-ciphers ^
 no-buildtest-c++ ^
@@ -42,7 +36,7 @@ zlib ^
 zlib-dynamic ^
 --with-zlib-include=%PATH_INSTALL:\=/%/include ^
 --with-zlib-lib=libz ^
-/DNDEBUG /Ob3 /Oi /Ot /Oy /fp:fast /GL /Gw /Zc:inline /Zf /FS /MP%NUMBER_OF_PROCESSORS% /cgthreads8 %__CNFC% %AVX% ^
+/DNDEBUG /Ob3 /Oi /Ot /Oy /GL /Gw /Zc:inline /Zf /FS /MP%NUMBER_OF_PROCESSORS% /cgthreads8 %__CNFC% %AVX% ^
 %CONFIGURE_OPENSSL%
 
 	REM nmake mono-threaded build : slow
