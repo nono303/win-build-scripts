@@ -14,6 +14,7 @@ if "%ARG_CMOPTS%"=="1" (@echo on)
 cmake %CMAKE_OPTS% -G %CMAKE_TGT_NINJA% ^
 -DCMAKE_INSTALL_PREFIX=%PATH_INSTALL% ^
 -DINSTALL_PDB=ON ^
+-DREQUEST_EARLY=ON ^
 %PATH_SRC%\%1
 @echo off
 if "%ARG_CMOPTS%"=="1" (exit /B)
