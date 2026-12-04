@@ -1,9 +1,9 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 new file mode 100644
-index 00000000..865064c2
+index 00000000..9f5415c0
 --- /dev/null
 +++ b/CMakeLists.txt
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,179 @@
 +# Licensed to the Apache Software Foundation (ASF) under one or more
 +# contributor license agreements.  See the NOTICE file distributed with
 +# this work for additional information regarding copyright ownership.
@@ -19,6 +19,8 @@ index 00000000..865064c2
 +# See the License for the specific language governing permissions and
 +# limitations under the License.
 +#
++# Updated 2026-12-02
++# https://www.apachelounge.com/viewtopic.php?p=44674#44674
 +CMAKE_MINIMUM_REQUIRED(VERSION 3.15)
 +
 +PROJECT(mod_security2 C)
@@ -135,7 +137,7 @@ index 00000000..865064c2
 +
 +# Configure mlogc file substituting PERL macro in target file as we go.
 +#
-+set(PERL "perl")
++SET(PERL "perl")
 +CONFIGURE_FILE(${CMAKE_SOURCE_DIR}/mlogc/mlogc-batch-load.pl.in
 +  mlogc-batch-load.pl @ONLY
 +)
