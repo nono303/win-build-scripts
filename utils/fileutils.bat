@@ -34,7 +34,7 @@ if %1 == cp (
 	)
 )
 if %1 == cpdir (
-	for /f "delims=" %%i in ('xcopy /E /C /F /Y %2 %3 2^>^&1') do (
+	for /f "delims=" %%i in ('xcopy /E /C /F /I /H /Y %2 %3 2^>^&1') do (
 		set filopres=%%i
 		IF "!filopres:~0,19!"=="Fichier introuvable" (
 			echo cp err  '%2 -^> %3' directory not found
