@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index b114b9f44b..75942d6443 100644
+index 4e8d0ce46e..5fc6860080 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -26,7 +26,7 @@ INCLUDE(CheckCSourceCompiles)
@@ -192,30 +192,11 @@ index b114b9f44b..75942d6443 100644
  )
  SET(install_targets ${install_targets} libhttpd)
  SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:libhttpd>)
-@@ -983,12 +1041,12 @@ ENDIF()
- GET_PROPERTY(tmp_includes TARGET ab PROPERTY INCLUDE_DIRECTORIES)
- 
- # getting duplicate manifest error with ApacheMonitor
--# ADD_EXECUTABLE(ApacheMonitor support/win32/ApacheMonitor.c support/win32/ApacheMonitor.rc)
--# SET(install_targets ${install_targets} ApacheMonitor)
--# SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:ApacheMonitor>)
--# SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES WIN32_EXECUTABLE TRUE)
--# SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES COMPILE_FLAGS "-DAPP_FILE -DLONG_NAME=ApacheMonitor -DBIN_NAME=ApacheMonitor.exe ${EXTRA_COMPILE_FLAGS}")
--# TARGET_LINK_LIBRARIES(ApacheMonitor ${EXTRA_LIBS} ${HTTPD_SYSTEM_LIBS} comctl32 wtsapi32)
-+ADD_EXECUTABLE(ApacheMonitor support/win32/ApacheMonitor.c support/win32/ApacheMonitor.rc)
-+SET(install_targets ${install_targets} ApacheMonitor)
-+SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:ApacheMonitor>)
-+SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES WIN32_EXECUTABLE TRUE)
-+SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES COMPILE_FLAGS "-DAPP_FILE -DLONG_NAME=ApacheMonitor -DBIN_NAME=ApacheMonitor.exe ${EXTRA_COMPILE_FLAGS}")
-+TARGET_LINK_LIBRARIES(ApacheMonitor ${EXTRA_LIBS} ${HTTPD_SYSTEM_LIBS} comctl32 wtsapi32)
- 
- ###########  CONFIGURATION FILES ###########
- # Set up variables used in the .conf file templates
 diff --git a/modules/http2/h2_mplx.c b/modules/http2/h2_mplx.c
-index c008122db6..31123adb67 100644
+index e9f967b094..8b097c9435 100644
 --- a/modules/http2/h2_mplx.c
 +++ b/modules/http2/h2_mplx.c
-@@ -1268,10 +1268,17 @@ static apr_status_t mplx_pollset_poll(h2_mplx *m, apr_interval_time_t timeout,
+@@ -1277,10 +1277,17 @@ static apr_status_t mplx_pollset_poll(h2_mplx *m, apr_interval_time_t timeout,
              H2_MPLX_LEAVE(m);
              rv = apr_pollset_poll(m->pollset, timeout >= 0? timeout : -1, &nresults, &results);
              H2_MPLX_ENTER_ALWAYS(m);
@@ -234,7 +215,7 @@ index c008122db6..31123adb67 100644
              }
          } while (APR_STATUS_IS_EINTR(rv));
 diff --git a/modules/md/mod_md.c b/modules/md/mod_md.c
-index 2f230b908b..c77cf008c6 100644
+index e3fcbcd210..76a96427da 100644
 --- a/modules/md/mod_md.c
 +++ b/modules/md/mod_md.c
 @@ -888,6 +888,35 @@ static apr_status_t md_post_config_before_ssl(apr_pool_t *p, apr_pool_t *plog,
@@ -274,10 +255,10 @@ index 2f230b908b..c77cf008c6 100644
  
      md_event_init(p);
 diff --git a/modules/proxy/mod_proxy_fcgi.c b/modules/proxy/mod_proxy_fcgi.c
-index 82e0c1e421..c3d750c9c3 100644
+index 94ce89677a..f97a3f2e54 100644
 --- a/modules/proxy/mod_proxy_fcgi.c
 +++ b/modules/proxy/mod_proxy_fcgi.c
-@@ -427,7 +427,12 @@ static apr_status_t send_environment(proxy_conn_rec *conn, request_rec *r,
+@@ -438,7 +438,12 @@ static apr_status_t send_environment(proxy_conn_rec *conn, request_rec *r,
          }
  
          if (newfname) {
@@ -318,7 +299,7 @@ index 81b7de2a69..506eba8880 100644
  }
  
 diff --git a/modules/ssl/ssl_engine_init.c b/modules/ssl/ssl_engine_init.c
-index 0fecdcfa6e..ec8101acd1 100644
+index 5fcf91bba7..9ec00c012a 100644
 --- a/modules/ssl/ssl_engine_init.c
 +++ b/modules/ssl/ssl_engine_init.c
 @@ -436,7 +436,7 @@ apr_status_t ssl_init_Module(apr_pool_t *p, apr_pool_t *plog,
@@ -374,10 +355,10 @@ index 1b8962e745..55dae0d1ac 100644
          ap_log_command_line(plog, s);
          ap_log_mpm_common(s);
 diff --git a/support/ab.c b/support/ab.c
-index 824bf808aa..ff66b600db 100644
+index 598ab958b2..30c0e94520 100644
 --- a/support/ab.c
 +++ b/support/ab.c
-@@ -189,7 +189,7 @@ typedef STACK_OF(X509) X509_STACK_TYPE;
+@@ -190,7 +190,7 @@ typedef STACK_OF(X509) X509_STACK_TYPE;
   * by the OpenSSL library build to another CRT used by the ab.exe build.
   * This became especially problematic with Visual Studio 2015.
   */
