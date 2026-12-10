@@ -2,7 +2,7 @@
 if exist %PATH_SRC%\%1\mobac\build\. rmdir /S /Q %PATH_SRC%\%1\mobac\build
 
 echo ^>^>^> gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
-call gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
+call gradlew %GRADLEW_OPTS% --configuration-cache wrapper --gradle-version %GRADLEVER% 
 echo ^<^<^< gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
 
 REM call gradlew %GRADLEW_OPTS% --refresh-dependencies run

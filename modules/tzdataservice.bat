@@ -2,7 +2,7 @@
 cd /D %PATH_SRC%\%1
 
 echo ^>^>^> gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
-call gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
+call gradlew %GRADLEW_OPTS% wrapper --configuration-cache --gradle-version %GRADLEVER% 
 echo ^<^<^< gradlew %GRADLEW_OPTS% wrapper --gradle-version %GRADLEVER% 
 
 REM call gradlew %GRADLEW_OPTS% --refresh-dependencies run
