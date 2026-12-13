@@ -15,12 +15,12 @@ autoupdate -f
 ./autogen.sh
 
 	# STD
-./configure --cache-file=x64.configure.cache --disable-dependency-tracking --enable-silent-rules${machine} --disable-dtrace --disable-sasl --disable-docs --disable-coverage --prefix=$1/release/x64/ --enable-64bit
+./configure --cache-file=x64.configure.cache --disable-dependency-tracking --disable-dtrace --disable-sasl --disable-docs --disable-coverage --prefix=$1/release/x64/ --enable-64bit
 make $makeargs -j$(nproc) clean
 make $makeargs -j$(nproc) CFLAGS+=" -Wno-error -O3 -s -march=${4} "
 cp --verbose -rf $1/memcached.exe $3/x64/memcached$5.exe 
 	# TLS
-./configure --cache-file=x64.configure.cache --disable-dependency-tracking --enable-silent-rules${machine} --disable-dtrace --disable-sasl --disable-docs --disable-coverage --prefix=$1/release/x64/ --enable-64bit --enable-tls
+./configure --cache-file=x64.configure.cache --disable-dependency-tracking --disable-dtrace --disable-sasl --disable-docs --disable-coverage --prefix=$1/release/x64/ --enable-64bit --enable-tls
 make $makeargs -j$(nproc) clean 
 make $makeargs -j$(nproc) CFLAGS+=" -Wno-error -O3 -s -march=${4} "
 cp --verbose -rf $1/memcached.exe $3/x64/memcached$5-tls.exe
