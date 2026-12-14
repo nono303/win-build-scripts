@@ -1,5 +1,5 @@
 @echo off
-
+REM go bininfo C:\sdk\src\mod_zstd\releases recurse checkavx updaterc ext:dll-so
 set MOD_ZSTD_PATH=%PATH_SRC%\%1
 set J8_TEST=no
 
@@ -21,6 +21,10 @@ if NOT "%C_STD_VER%"=="" (set __CNFC=/std:c%C_STD_VER%)
 FOR /F "tokens=* USEBACKQ" %%F in (`do_php %PATH_UTILS%\sub\version.php zstd`) do (set ZSTD_VERSION=%%F)
 FOR /F "tokens=* USEBACKQ" %%F in (`do_php %PATH_UTILS%\sub\version.php httpd`) do (set HTTPD_VERSION=%%F)
 
+if not exist %PATH_INSTALL%\bin\liblzma.dll	(call go.bat liblzma NOLOG)
+if not exist %PATH_INSTALL%\bin\libz.dll	(call go.bat zlib NOLOG)
+if not exist %PATH_INSTALL%\bin\libzstd.dll	(call go.bat zstd NOLOG)
+
 cl.exe /nologo ^
 -IC:\sdk\release\vs18_x64-avx2\include ^
 /DWIN32 /DNDEBUG /D_WINDOWS ^
@@ -38,7 +42,7 @@ link.exe /NOLOGO ^
 /implib:%MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\mod_zstd.lib ^
 /pdb:%MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\mod_zstd.pdb ^
 /dll /machine:%ARCH% /DEBUG /LTCG /OPT:REF,ICF ^
-C:\sdk\release\vs18_x64-avx2\lib\libzstd.lib ^
+%PATH_INSTALL%\lib\libzstd.lib ^
 C:\sdk\release\vs18_x64-avx2\lib\libhttpd.lib ^
 C:\sdk\release\vs18_x64-avx2\lib\libapr-1.lib ^
 C:\sdk\release\vs18_x64-avx2\lib\libaprutil-1.lib
