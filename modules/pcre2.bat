@@ -1,7 +1,7 @@
 @echo off && call %PATH_UTILS%\init.bat %1 cmake nocxx
 
 echo   ** [deps] sljit pull 
-echo git -C %PATH_SRC:\=/%/%1/deps/sljit pull 2>&1
+git -C %PATH_SRC:\=/%/%1/deps/sljit pull 2>&1
 
 if "%2"=="svn" (
 	set CMAKE_PCRE2=-DPCRE2_SUPPORT_LIBEDIT=OFF ^
@@ -28,6 +28,7 @@ cmake %CMAKE_OPTS% -G %CMAKE_TGT_NINJA% ^
 -DPCRE2_SHOW_REPORT=ON ^
 -DPCRE2_BUILD_PCRE2GREP=ON ^
 -DPCRE2_BUILD_TESTS=OFF ^
+-DPCRE2_FUZZ_SUPPORT=OFF ^
 -DINSTALL_MSVC_PDB=OFF ^
 -DPCRE2_SUPPORT_LIBZ=ON ^
 -DCMAKE_DISABLE_FIND_PACKAGE_Readline=1 ^
