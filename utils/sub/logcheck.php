@@ -91,6 +91,7 @@
 		"Could NOT find TIFF" => [39, "str"],			// libwebp first pass
 		"SetuptoolsWarning" => [39, "str"],				// gdal python wheel
 		"SetuptoolsDeprecationWarning" => [39, "str"],	// gdal python wheel
+		"BuildBackendWarning" => [39, "str"],			// gdal python wheel
 		"STL4038" => [39, "str"],						// gdal https://stackoverflow.com/questions/77637963/namespace-std-has-no-member-variant
 	);
 	//print_r($argv);
