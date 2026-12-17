@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 4e8d0ce46e..5fc6860080 100644
+index 4e8d0ce46e..0345c2e601 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -26,7 +26,7 @@ INCLUDE(CheckCSourceCompiles)
@@ -192,6 +192,23 @@ index 4e8d0ce46e..5fc6860080 100644
  )
  SET(install_targets ${install_targets} libhttpd)
  SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:libhttpd>)
+@@ -990,11 +1048,11 @@ SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES COMPILE_FLAGS "-DAPP_FILE -DLONG_
+ SET_TARGET_PROPERTIES(ApacheMonitor PROPERTIES LINK_FLAGS "/MANIFEST:NO") # do not emit intermediate manifest
+ TARGET_LINK_LIBRARIES(ApacheMonitor ${EXTRA_LIBS} ${HTTPD_SYSTEM_LIBS} comctl32 wtsapi32)
+ 
+-ADD_EXECUTABLE(wintty support/win32/wintty.c build/win32/httpd.rc)
+-SET(install_targets ${install_targets} wintty)
+-SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:wintty>)
+-SET_TARGET_PROPERTIES(wintty PROPERTIES COMPILE_FLAGS "-DAPP_FILE -DLONG_NAME=wintty -DBIN_NAME=wintty.exe ${EXTRA_COMPILE_FLAGS}")
+-TARGET_LINK_LIBRARIES(wintty ${EXTRA_LIBS} ${HTTPD_SYSTEM_LIBS})
++# ADD_EXECUTABLE(wintty support/win32/wintty.c build/win32/httpd.rc)
++# SET(install_targets ${install_targets} wintty)
++# SET(install_bin_pdb ${install_bin_pdb} $<TARGET_PDB_FILE:wintty>)
++# SET_TARGET_PROPERTIES(wintty PROPERTIES COMPILE_FLAGS "-DAPP_FILE -DLONG_NAME=wintty -DBIN_NAME=wintty.exe ${EXTRA_COMPILE_FLAGS}")
++# TARGET_LINK_LIBRARIES(wintty ${EXTRA_LIBS} ${HTTPD_SYSTEM_LIBS})
+ 
+ 
+ ###########  CONFIGURATION FILES ###########
 diff --git a/modules/http2/h2_mplx.c b/modules/http2/h2_mplx.c
 index e9f967b094..8b097c9435 100644
 --- a/modules/http2/h2_mplx.c
