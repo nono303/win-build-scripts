@@ -34,7 +34,7 @@ git checkout tags/v1.34.9
 cd /D ..
 git clone https://github.com/curl/curl.git curl
 cd /D curl
-git checkout tags/rc-8_24_0-2
+git checkout tags/curl-8_24_0
 cd /D ..
 git clone https://code.videolan.org/videolan/dav1d.git dav1d
 cd /D dav1d
@@ -58,7 +58,7 @@ git checkout tags/VER-2-15-0
 cd /D ..
 git clone https://github.com/OSGeo/gdal gdal
 cd /D gdal
-git checkout tags/v3.13.3
+git checkout tags/v3.14.0beta1
 cd /D ..
 git clone https://github.com/geographiclib/geographiclib.git geographiclib
 cd /D geographiclib
@@ -74,7 +74,7 @@ git checkout master
 cd /D ..
 git clone https://github.com/apache/httpd.git httpd
 cd /D httpd
-git checkout tags/2.4.71
+git checkout tags/2.4.72
 cd /D ..
 git clone https://github.com/unicode-org/icu.git icu
 cd /D icu
@@ -86,7 +86,7 @@ git checkout tags/v2.15.1
 cd /D ..
 git clone https://github.com/Esri/lerc.git lerc
 cd /D lerc
-git checkout tags/v4.3.0
+git checkout tags/v4.3.1
 cd /D ..
 git clone https://github.com/AOMediaCodec/libavif.git libavif
 cd /D libavif
@@ -98,7 +98,7 @@ git checkout tags/v1.8.3
 cd /D ..
 git clone https://github.com/ebiggers/libdeflate.git libdeflate
 cd /D libdeflate
-git checkout tags/v1.26
+git checkout tags/v1.27
 cd /D ..
 git clone https://github.com/libexpat/libexpat.git libexpat
 cd /D libexpat
@@ -106,7 +106,7 @@ git checkout tags/R_2_11_0
 cd /D ..
 git clone https://github.com/libffi/libffi.git libffi
 cd /D libffi
-git checkout tags/v3.8.1
+git checkout tags/v3.8.3
 cd /D ..
 git clone https://chromium.googlesource.com/codecs/libgav1.git libgav1
 cd /D libgav1
@@ -130,11 +130,11 @@ git checkout tags/v1.19.1
 cd /D ..
 git clone https://github.com/libjpeg-turbo/libjpeg-turbo libjpeg-turbo
 cd /D libjpeg-turbo
-git checkout tags/3.2.1
+git checkout tags/3.2.2
 cd /D ..
-git clone https://git.tukaani.org/xz.git liblzma
+git clone https://github.com/tukaani-project/xz liblzma
 cd /D liblzma
-git checkout tags/v5.8.4
+git checkout tags/v5.8.5
 cd /D ..
 git clone https://github.com/maxmind/libmaxminddb.git libmaxminddb
 cd /D libmaxminddb
@@ -202,7 +202,7 @@ git checkout tasks
 cd /D ..
 git clone https://github.com/memcached/memcached memcached
 cd /D memcached
-git checkout tags/1.6.45
+git checkout tags/1.6.47
 cd /D ..
 git clone https://nono303@git.code.sf.net/u/nono303/mobac24 mobac
 cd /D mobac
@@ -230,7 +230,7 @@ git checkout main
 cd /D ..
 git clone https://github.com/owasp-modsecurity/ModSecurity mod_security
 cd /D mod_security
-git checkout tags/v2.9.15
+git checkout tags/v2.9.16
 cd /D ..
 git clone https://github.com/SpiderLabs/modsec-sdbm-util.git mod_security-sdbm-util
 cd /D mod_security-sdbm-util
@@ -242,7 +242,7 @@ git checkout tags/2.0.2
 cd /D ..
 git clone https://github.com/nono303/mod_zstd.git mod_zstd
 cd /D mod_zstd
-git checkout tags/1.0.3
+git checkout tags/1.0.5
 cd /D ..
 git clone https://github.com/BrianGladman/mpir mpir
 cd /D mpir
@@ -266,11 +266,11 @@ git checkout master
 cd /D ..
 git clone https://github.com/openssl/openssl openssl
 cd /D openssl
-git checkout tags/openssl-3.6.5
+git checkout tags/openssl-3.5.10
 cd /D ..
 git clone https://github.com/PCRE2Project/pcre2.git pcre2
 cd /D pcre2
-git checkout tags/pcre2-10.49
+git checkout tags/pcre2-10.50
 cd /D ..
 git clone https://github.com/php/pecl-datetime-timezonedb.git pecl-datetime-timezonedb
 cd /D pecl-datetime-timezonedb
@@ -282,7 +282,7 @@ git checkout master
 cd /D ..
 git clone https://github.com/supermetrics-public/pecl-jsonpath.git pecl-jsonpath
 cd /D pecl-jsonpath
-git checkout tags/v4.0.0
+git checkout tags/v5.0.1
 cd /D ..
 git clone https://github.com/websupport-sk/pecl-memcache.git pecl-memcache
 cd /D pecl-memcache
@@ -290,7 +290,7 @@ git checkout tags/8.6
 cd /D ..
 git clone https://github.com/krakjoe/parallel.git pecl-parallel
 cd /D pecl-parallel
-git checkout tags/v1.2.15
+git checkout tags/v1.2.16
 cd /D ..
 git clone https://github.com/php/pecl-system-sync pecl-system-sync
 cd /D pecl-system-sync
@@ -306,7 +306,7 @@ git checkout tags/0.21.1
 cd /D ..
 git clone https://github.com/kjdev/php-ext-zstd.git php-ext-zstd
 cd /D php-ext-zstd
-git checkout tags/0.19.0
+git checkout tags/0.19.1
 cd /D ..
 git clone https://gitea.osgeo.org/geos/php-geos php-geos
 cd /D php-geos
@@ -330,11 +330,11 @@ git checkout tags/php-sdk-2.9.0
 cd /D ..
 git clone https://github.com/php/php-src.git php-src
 cd /D php-src
-git checkout tags/php-8.6.0
+git checkout tags/php-8.6.1
 cd /D ..
 git clone https://github.com/OSGeo/PROJ.git proj
 cd /D proj
-git checkout tags/9.9.0
+git checkout tags/9.9.1
 cd /D ..
 git clone https://github.com/proxytunnel/proxytunnel.git proxytunnel
 cd /D proxytunnel
@@ -354,7 +354,7 @@ git checkout master
 cd /D ..
 git clone https://github.com/nono303/simpleDLNA.git sdlna
 cd /D sdlna
-git checkout tags/1.3.5
+git checkout tags/2.1.5
 cd /D ..
 git clone https://github.com/apache/serf.git serf
 cd /D serf
@@ -362,11 +362,11 @@ git checkout trunk
 cd /D ..
 git clone https://github.com/rhuijben/sqlite-amalgamation sqlite
 cd /D sqlite
-git checkout tags/3.54.1
+git checkout tags/3.55.0
 cd /D ..
 git clone https://github.com/yrutschle/sslh.git sslh
 cd /D sslh
-git checkout master
+git checkout tags/v2.3.2
 cd /D ..
 git clone https://github.com/apache/subversion.git subversion
 cd /D subversion
