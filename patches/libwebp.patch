@@ -1,8 +1,8 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 96c7de95..18045306 100644
+index 8ed44965..d4c95f20 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -123,6 +123,7 @@ endif()
+@@ -125,6 +125,7 @@ endif()
  include(cmake/deps.cmake)
  include(GNUInstallDirs)
  
@@ -10,3 +10,19 @@ index 96c7de95..18045306 100644
  if(BUILD_SHARED_LIBS AND NOT DEFINED CMAKE_INSTALL_RPATH)
    # Set the rpath to match autoconf/libtool behavior. Note this must be set
    # before target creation.
+diff --git a/src/webp/types.h b/src/webp/types.h
+index 28c98d41..a905b60a 100644
+--- a/src/webp/types.h
++++ b/src/webp/types.h
+@@ -72,9 +72,9 @@ typedef long long int int64_t;
+ #if defined(_WIN32) && defined(WEBP_DLL)
+ #define WEBP_EXTERN __declspec(dllexport)
+ #elif defined(__GNUC__) && __GNUC__ >= 4
+-#define WEBP_EXTERN extern __attribute__((visibility("default")))
++#define WEBP_EXTERN __declspec(dllexport) __attribute__((visibility("default")))
+ #else
+-#define WEBP_EXTERN extern
++#define WEBP_EXTERN __declspec(dllexport)
+ #endif /* defined(_WIN32) && defined(WEBP_DLL) */
+ #endif /* WEBP_EXTERN */
+ 
