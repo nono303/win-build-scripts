@@ -1,6 +1,4 @@
 @echo off
-REM go bininfo C:\sdk\src\mod_zstd\releases recurse checkavx updaterc ext:dll-so
-set MOD_ZSTD_PATH=%PATH_SRC%\%1
 set J8_TEST=no
 
 setlocal enabledelayedexpansion
@@ -11,10 +9,11 @@ for %%x in (%*) do (
 )
 for /L %%i in (2,1,%argCount%) do (
 	if /I "!argVec[%%i]!"=="j8"		set J8_TEST=yes
-	if /I "!argVec[%%i]!"=="cstream"	set MOD_ZSTD_BRANCH=.cstream
 )
 
-set MOD_ZSTD_RELEASE=%MSVC_DEPS%_%ARCH%%AVXB%
+FOR /F "tokens=* USEBACKQ" %%F in (`do_php %PATH_UTILS%\sub\version.php mod_zstd`) do (set MOD_ZSTD_VERSION=%%F)
+set MOD_ZSTD_PATH=%PATH_SRC%\%1
+set MOD_ZSTD_RELEASE=%MSVC_DEPS%-%ARCH%%AVXB%
 if not exist %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\. mkdir %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%
 if NOT "%C_STD_VER%"=="" (set __CNFC=/std:c%C_STD_VER%)
 
@@ -28,7 +27,7 @@ if not exist %PATH_INSTALL%\bin\libzstd.dll	(call go.bat zstd NOLOG)
 cl.exe /nologo ^
 -IC:\sdk\release\vs18_x64-avx2\include ^
 /DWIN32 /DNDEBUG /D_WINDOWS ^
-/w /MD /Zi /Gw /Gy /Zc:inline /O2 /Ob3 /Zf /FS /GL /MP%NUMBER_OF_PROCESSORS% /cgthreads8 ^
+/Gw /Gy /Zc:inline /O2 /Ob3 /Oi /Ot /Oy /Zf /Zi /FS /GL /MP%NUMBER_OF_PROCESSORS% /cgthreads8 /w ^
 %AVX% %__CNFC% ^
 -DLONG_NAME="mod_zstd for Apache HTTP Server" ^
 -DBIN_NAME=mod_zstd.so ^
@@ -59,8 +58,8 @@ if "%J8_TEST%"=="yes" (
 	net start Apache2.4
 ) else (
 	if exist %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%.zip call %PATH_UTILS%\fileutils rm %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%.zip
-	REM call go zstd nolog
 	call %PATH_UTILS%\fileutils cp %PATH_INSTALL%\bin\libzstd.pdb %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\*
 	call %PATH_UTILS%\fileutils cp %PATH_INSTALL%\bin\libzstd.dll %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\*
-	%BIN_SEVENZ% a -tzip -y -ba -bso1 %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%.zip %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\*.*
+	%BIN_SEVENZ% a -tzip -y -ba -bso1 %MOD_ZSTD_PATH%\releases\%1-%MOD_ZSTD_VERSION%_%MOD_ZSTD_RELEASE%.zip %MOD_ZSTD_PATH%\releases\%MOD_ZSTD_RELEASE%\*.*
+	if %AVXECHO%==avx2 if %MSVC_VER%==18 if %ARG_ALL%==1 call go bininfo %MOD_ZSTD_PATH%\releases recurse checkavx updaterc ext:dll-so
 )
