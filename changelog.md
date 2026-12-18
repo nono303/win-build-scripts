@@ -1,8 +1,89 @@
 # changelog
 
 
+## 1.21.0 _(2026-12-17)_
+
+*  update tools & src
+`README.md`
+`SRC_VERSION.md`
+`utils/srccreate.bat`
+*  fix CFLAGS prefix zip with name and version launch bininfo when build ALL
+`modules/mod_zstd.bat`
+*  gdal 3.14.0
+`utils/bininfo.bat`
+*  disable build of wintty
+`patches/httpd.patch`
+*  1.6.0.481
+`patches/libwebp.patch`
+*  disable `BuildBackendWarning` for gdal python wheel
+`utils/sub/logcheck.php`
+*  10.50
+`modules/pcre2.bat`
+`patches/pcre2.patch`
+*  build deps if not exists
+`modules/mod_zstd.bat`
+*  2.9.16
+`patches/mod_security.patch`
+*  1.6.47
+`modules/memcached.sh`
+`patches/memcached.patch`
+*  add node & upgrade tools
+`README.md`
+`config/python.pip`
+*  upgrade gradle: 9.9.2 > 9.9.3
+`env_sample.bat`
+`patches/mapsforge.patch`
+*  add `--configuration-cache` for wrapper upgrade
+`modules/fit2gpx.bat`
+`modules/mapsforgesrv.bat`
+`modules/mobac.bat`
+`modules/tzdataservice.bat`
+*  2.4.72
+`patches/httpd.patch`
+*  cpdif xcopy + /I (Assume directory) + /H (Hidden & system)
+`utils/fileutils.bat`
+*  typo
+`patches/mod_security.patch`
+*  add REQUEST_EARLY=ON
+`modules/mod_security.bat`
+*  https://github.com/nmaier/simpleDLNA > https://github.com/mondul/simpleDLNA
+`modules/sdlna.bat`
+*  add CMake option `REQUEST_EARLY` _(cf. https://www.apachelounge.com/viewtopic.php?p=44672#44672)_ remove useless patch of `Makefile.win`
+`patches/mod_security.patch`
+*  8.6.1
+`patches/php-src/8.6/ext-intl.patch`
+*  fix loop for PHPVER
+`modules/php.bat`
+*  8.6.1
+`patches/php-src/8.6/ext-opcache.patch`
+*  3.6 > 3.5 (LTS) * disable https://github.com/openssl/openssl/pull/31183 * disable `set "CC="` unset `/fp:fast` fix `-x unreconized` with MSVC for rsaz-*k-avxifma.pl
+`modules/openssl.bat`
+`patches/openssl-pr31183.patch`
+`patches/openssl.patch`
+*  fix file CRLF improve indent with space end useless EOL removing fix duplicate `<TargetMachine>` remove `<FloatingPointModel>Fast</FloatingPointModel>`
+`utils/msbuild.php`
+*  fix * remove flag change from msbuild.php * remove useless post build cmd
+`patches/verpatch.patch`
+*  remove CFLAG `/fp:fast`
+`modules/geos.bat`
+`modules/lua.bat`
+`modules/mod_security-sdbm-util.bat`
+`modules/phpsdk-config_make.bat`
+`utils/meson.sh`
+`utils/ninja.sh`
+*  upgrade gradle
+`env_sample.bat`
+`patches/mapsforge.patch`
+*  https://gitea.osgeo.org/geos/php-geos/pulls/43 merged
+`patches/php-geos.patch`
+*  1.2.16
+`patches/pecl-parallel.patch`
+
+
 ## 1.20.2 _(2026-11-25)_
 
+*  1.20.2
+`changelog.md`
 *  update tools & src
 `README.md`
 `SRC_VERSION.md`
